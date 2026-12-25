@@ -1,5 +1,5 @@
 // Копия приложения в телефоне, чтобы оно открывалось без интернета. Страница всегда сначала берётся из сети, так приходят обновления.
-const CACHE='svadby-5efb678c7a',FILES=['./','./apple-touch-icon.png','./icon-512.png','./manifest.webmanifest'];
+const CACHE='svadby-403ccbfe7b',FILES=['./','./teplo-180.png','./teplo-512.png','./manifest.webmanifest'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES.map(f=>new Request(f,{cache:'reload'})))).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('svadby-')&&x!==CACHE).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',e=>{const u=new URL(e.request.url);if(e.request.method!=='GET'||u.origin!==location.origin)return;
